@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Срочный ремонт техники в Москве</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:'Inter',sans-serif;background:#f4f6fb;color:#1a1a1a}
+header{background:linear-gradient(135deg,#1e3c72,#2a5298);color:#fff;padding:70px 20px;text-align:center}
+h1{margin:0;font-size:38px}
+p{opacity:.9}
+.container{max-width:1100px;margin:auto;padding:50px 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+.card{background:#fff;padding:25px;border-radius:16px;box-shadow:0 10px 25px rgba(0,0,0,.08);transition:.3s}
+.card:hover{transform:translateY(-7px) scale(1.02)}
+h2{text-align:center;margin-bottom:30px}
+button{background:#ff6b00;color:#fff;border:none;padding:15px;border-radius:10px;font-size:16px;cursor:pointer;width:100%;transition:.3s}
+button:hover{background:#e65c00}
+input{width:100%;padding:12px;margin:10px 0;border-radius:8px;border:1px solid #ccc}
+.badges{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.badge{background:#eef3ff;color:#2a5298;padding:8px 14px;border-radius:20px;font-size:14px}
+.reviews{display:grid;gap:15px}
+footer{background:#111;color:#fff;text-align:center;padding:30px;margin-top:40px}
+.call-btn{position:fixed;bottom:20px;right:20px;background:#ff6b00;color:#fff;padding:15px 20px;border-radius:50px;text-decoration:none;font-weight:600;box-shadow:0 5px 20px rgba(0,0,0,.3)}
+.whatsapp{position:fixed;bottom:80px;right:20px;background:#25D366;color:#fff;padding:14px 18px;border-radius:50px;text-decoration:none;font-weight:600}
+.fade{opacity:0;transform:translateY(20px);animation:fadeIn .8s forwards}
+@keyframes fadeIn{to{opacity:1;transform:translateY(0)}}
+</style>
+</head>
+<body>
+
+<header>
+<h1>Срочный ремонт техники в Москве</h1>
+<p>Выезд за 1 час • Гарантия • Без выходных</p>
+<div style="max-width:320px;margin:25px auto">
+<button onclick="scrollToForm()">Оставить заявку</button>
+</div>
+</header>
+
+<div class="container fade">
+<h2>Услуги</h2>
+<div class="grid">
+<div class="card">Стиральные машины</div>
+<div class="card">Посудомоечные машины</div>
+<div class="card">Холодильники</div>
+<div class="card">Плиты и духовки</div>
+</div>
+</div>
+
+<div class="container fade">
+<h2>Почему выбирают нас</h2>
+<div class="badges">
+<div class="badge">10+ лет опыта</div>
+<div class="badge">Гарантия 12 месяцев</div>
+<div class="badge">Выезд сегодня</div>
+<div class="badge">Без выходных</div>
+</div>
+</div>
+
+<div class="container fade">
+<h2>Отзывы</h2>
+<div class="reviews">
+<div class="card">Очень быстро починили, спасибо!</div>
+<div class="card">Честные цены и вежливый мастер</div>
+</div>
+</div>
+
+<div class="container fade" id="form">
+<h2>Оставить заявку</h2>
+<input type="text" id="name" placeholder="Абрамов Сергей">
+<input type="tel" id="phone" placeholder="+7 9684499144">
+<button onclick="sendToTelegram()">Отправить заявку</button>
+</div>
+
+<footer>
+<p>Москва и область</p>
+<p>Телефон: +7 968 449-91-44</p>
+</footer>
+
+<a href="tel:+79032123601" class="call-btn">Позвонить</a>
+<a href="https://wa.me/79032123601" class="whatsapp">WhatsApp</a>
+
+<script>
+function scrollToForm(){
+ document.getElementById('form').scrollIntoView({behavior:'smooth'});
+}
+
+function sendToTelegram(){
+ let name=document.getElementById('name').value;
+ let phone=document.getElementById('phone').value;
+
+ let message=`Новая заявка:%0AИмя: ${name}%0AТелефон: ${phone}`;
+
+ let token="YOUR_BOT_TOKEN";
+ let chat_id="YOUR_CHAT_ID";
+
+ let url=`https://api.telegram.org/bot${token}/sendMessage?chat_id=${chat_id}&text=${message}`;
+
+ fetch(url).then(()=>{
+ alert("Заявка отправлена!");
+ });
+}
+</script>
+
+</body>
+</html>
